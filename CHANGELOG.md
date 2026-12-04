@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- `retro`: reads Claude Code sessions that move into a workspace subfolder or nested worktree. Queued messages retain their text, source line, and timestamp. An unreadable queued prompt is reported as a gap.
+
 ## [0.25.1] - 2026-11-22
 
 ### Fixed
