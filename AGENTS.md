@@ -4,7 +4,7 @@ This repository is a personal skill set for Claude Code and Codex, forked from S
 
 `grilling` or `research` → `to-spec` → `to-tickets` → `implement` → `pr`
 
-The flow has two independent entries: `grilling` for development, and `research` for research and experiment design. Neither loads the other. Each step is run by the user and stops when its own work is done. The one step that runs others is `implement`: it takes a ticket through build, `review`, and `refactor`, each in its own subagent. `review` and `refactor` also run on their own.
+The flow has two independent entries: `grilling` for development, and `research` for research and experiment design. Neither loads the other. Each step is run by the user and stops when its own work is done. Two steps run others. `implement` takes a ticket through build, `review`, and `refactor`, each in its own subagent. `implement-spec` runs `implement` over every ticket of a spec, one subagent per ticket, each on its own `ticket/<slug>/<NN>-<name>` branch with a pull request into `spec/<slug>`. `review` and `refactor` also run on their own.
 
 The flow keeps its files in the repository being worked on, under `.factory/` (`grilling/`, `research/`, `specs/`, `tickets/`), as [references/harnesses.md](./references/harnesses.md) lays out.
 

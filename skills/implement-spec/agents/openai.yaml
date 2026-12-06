@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory: Implement Spec"
+  short_description: "Run every ticket of a spec, one PR each"
+policy:
+  allow_implicit_invocation: false

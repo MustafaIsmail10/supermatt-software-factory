@@ -58,7 +58,10 @@ Iterate until the user approves the breakdown.
 
 Write one file per ticket to `.factory/tickets/<slug>/<NN>-<name>.md`, numbered from `01` in dependency order (blockers first), using the template below. Never write one combined file.
 
-Then stop. Tell the user to run `implement`, which takes one ticket per run through build, review, and refactor: `/implement <slug>` in Claude Code (`/factory:implement <slug>` from the plugin) or `$implement <slug>` in Codex.
+Then stop. Tell the user the two ways on, in the current host's form:
+
+- `implement` takes one ticket per run through build, review, and refactor: `/implement <slug>` in Claude Code (`/factory:implement <slug>` from the plugin) or `$implement <slug>` in Codex.
+- `implement-spec` takes every ticket in one run, each on its own branch with its own pull request: `/implement-spec <slug>` (`/factory:implement-spec <slug>`) or `$implement-spec <slug>`.
 
 <ticket-template>
 

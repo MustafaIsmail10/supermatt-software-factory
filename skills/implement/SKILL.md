@@ -1,8 +1,7 @@
 ---
 name: implement
-description: "Take one ticket from .factory/tickets through build, review, and refactor, each in its own sub-agent, then stop."
+description: "Take one ticket from .factory/tickets through build, review, and refactor, each in its own sub-agent, then stop. Use when the user asks to implement or build a ticket, or when `implement-spec` hands over a ticket."
 argument-hint: "[ticket path, or spec slug for its next ticket]"
-disable-model-invocation: true
 license: MIT
 ---
 
@@ -11,6 +10,8 @@ Take exactly one ticket through **build**, **review**, **fix**, and **refactor**
 Run the stages one after another, never in parallel, and read each one's return before you start the next.
 
 Without sub-agents, follow [the host contract](../../references/harnesses.md): run each stage in a fresh session where possible, otherwise do the stages yourself in this order and say that no independent reviewer was available.
+
+**Run by `implement-spec`.** `implement-spec` runs this skill once per ticket, with no user to ask. The ticket is picked and you are on its branch: start at step 2. Wherever a step stops to tell the user something, return it instead. Return the step 7 report whole, since it becomes the ticket's pull request, and name no next step.
 
 ## 1. Pick the ticket
 
@@ -24,7 +25,7 @@ Read the ticket. When two acceptance criteria cannot both hold, ask the user whi
 
 ## 2. Prepare
 
-On the default branch, create a branch named by the repo's convention. Then record the starting commit in the ticket, as a `Base: <sha>` line under `Status:`, from `git rev-parse HEAD`. `review` and `refactor` read their diff from that line.
+On the default branch, create a branch named by the repo's convention. Then record the starting commit in the ticket, as a `Base: <sha>` line under `Status:`, from `git rev-parse HEAD`. A ticket that already has a `Base:` line keeps it: an earlier run started this ticket there. `review` and `refactor` read their diff from that line.
 
 ## 3. Build
 

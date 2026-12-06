@@ -3,7 +3,7 @@
   "name": "factory",
   "displayName": "Factory",
   "version": "0.25.2",
-  "description": "A personal flow for research, experiments, and development: grilling, research, to-spec, to-tickets, implement, review, refactor, pr. Forked from SuperMatt.",
+  "description": "A personal flow for research, experiments, and development: grilling, research, to-spec, to-tickets, implement, implement-spec, review, refactor, pr. Forked from SuperMatt.",
   "author": {
     "name": "Leonid Svyatov and Matt Pocock"
   },

@@ -1,5 +1,3 @@
 interface:
   display_name: "Factory: Implement"
   short_description: "Build, review, and refactor one ticket"
-policy:
-  allow_implicit_invocation: false

@@ -7,10 +7,10 @@ A personal skill set for Claude Code and Codex: one flow for research, experimen
 ```text
 grilling (development)  ─┐
                          ├→  to-spec  →  to-tickets  →  implement  →  pr
-research (experiments)  ─┘                              └ once per ticket
+research (experiments)  ─┘                              └ once per ticket, or implement-spec
 ```
 
-You run each step yourself, and each one stops when its own work is done. `grilling` and `research` are independent: start from whichever fits the work. `implement` takes a ticket through build, review, fix, and refactor, each in its own sub-agent.
+You run each step yourself, and each one stops when its own work is done. `grilling` and `research` are independent: start from whichever fits the work. `implement` takes a ticket through build, review, fix, and refactor, each in its own sub-agent. `implement-spec` runs it over every ticket of a spec, so you review one pull request per ticket instead of running each ticket yourself.
 
 | Step | What it does | Writes |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ You run each step yourself, and each one stops when its own work is done. `grill
 | [to-spec](./skills/to-spec/SKILL.md) | Turns a grilling session into a feature spec, or a research design into an experiment spec. | `.factory/specs/<slug>.md` |
 | [to-tickets](./skills/to-tickets/SKILL.md) | Splits the spec into small tickets under the language's architecture skill: refactoring first, none over 500 lines. | `.factory/tickets/<slug>/<NN>-<name>.md` |
 | [implement](./skills/implement/SKILL.md) | Takes one ticket through build, review, fix, and refactor in sub-agents. P0 and P1 findings are fixed, and the rest are reported for you to pick. | code, the ticket's status, fix, `refactor:`, and `docs:` commits |
+| [implement-spec](./skills/implement-spec/SKILL.md) | Runs `implement` over every open ticket of a spec, one sub-agent per ticket. Each ticket gets a branch stacked on the last and a pull request into the spec branch, with the review's fixed and unfixed findings in its body. | `spec/<slug>` and `ticket/<slug>/<NN>-<name>` branches, one pull request per ticket |
 | [pr](./skills/pr/SKILL.md) | Pushes the branch and opens the pull request. Never merges. | a pull request |
 
 `.factory/` lives in the repository you are working on and is committed to git.
