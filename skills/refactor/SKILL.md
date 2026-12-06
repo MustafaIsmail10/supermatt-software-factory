@@ -248,4 +248,4 @@ Document what the code does now, never what it used to do or how it got here. De
 
 Run the checks again, then commit the docs on their own as `docs:`, naming the ticket path.
 
-Finish with the verdict, each commit you made, and the next step: `/pr` in Claude Code (`/supermatt:pr` from the plugin) or `$pr` in Codex.
+Finish with the verdict, each commit you made, and the next step: `/pr` in Claude Code (`/factory:pr` from the plugin) or `$pr` in Codex.

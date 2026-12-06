@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "supermatt",
+  "name": "factory",
   "owner": {
     "name": "Leonid Svyatov"
   },
   "description": "A personal flow for research, experiments, and development: grilling, to-spec, to-tickets, implement, review, refactor, pr. Forked from SuperMatt.",
   "plugins": [
     {
-      "name": "supermatt",
+      "name": "factory",
       "source": "./",
       "description": "A personal flow for research, experiments, and development: grilling, to-spec, to-tickets, implement, review, refactor, pr. Forked from SuperMatt."
     }

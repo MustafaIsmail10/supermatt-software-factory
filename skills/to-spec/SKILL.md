@@ -32,7 +32,7 @@ When the session still lists questions under **Open**, name them and stop, unles
 
 5. Save the spec to `.factory/specs/<slug>.md` with `Status: ready`. Then delete `.factory/grilling/<slug>.md`, but only once check (c) came back clean: the spec now holds its decisions.
 
-Finish with the spec's path, the fact that the session file was deleted, and the next step: `/to-tickets <slug>` in Claude Code (`/supermatt:to-tickets <slug>` from the plugin) or `$to-tickets <slug>` in Codex.
+Finish with the spec's path, the fact that the session file was deleted, and the next step: `/to-tickets <slug>` in Claude Code (`/factory:to-tickets <slug>` from the plugin) or `$to-tickets <slug>` in Codex.
 
 Name modules and their interfaces, not source file paths or code snippets: those go stale fast. A path is durable, and belongs in the spec, when it names a document the spec builds on or an existing test named as prior art.
 

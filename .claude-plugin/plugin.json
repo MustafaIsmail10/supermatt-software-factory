@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "supermatt",
-  "displayName": "SuperMatt",
+  "name": "factory",
+  "displayName": "Factory",
   "version": "0.25.2",
   "description": "A personal flow for research, experiments, and development: grilling, to-spec, to-tickets, implement, review, refactor, pr. Forked from SuperMatt.",
   "author": {

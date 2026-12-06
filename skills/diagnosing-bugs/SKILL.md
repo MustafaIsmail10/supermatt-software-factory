@@ -192,4 +192,4 @@ Required before declaring done:
 - [ ] Throwaway debug harnesses deleted (or moved to a clearly-marked debug location)
 - [ ] The full test suite passes
 - [ ] The fix is committed, together with the regression test when a correct seam exists; otherwise the missing seam is reported as above. The commit message states the hypothesis that turned out correct, so the next debugger learns.
-- [ ] The fix is reviewed, unless an outer flow reviews this diff itself: tell the user to run `review` (`/review` in Claude Code, `/supermatt:review` from the plugin, `$review` in Codex) on the fix
+- [ ] The fix is reviewed, unless an outer flow reviews this diff itself: tell the user to run `review` (`/review` in Claude Code, `/factory:review` from the plugin, `$review` in Codex) on the fix

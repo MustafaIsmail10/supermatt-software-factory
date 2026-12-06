@@ -1,5 +1,5 @@
 interface:
-  display_name: "SuperMatt: Implement"
+  display_name: "Factory: Implement"
   short_description: "Build one ticket, then stop"
 policy:
   allow_implicit_invocation: false

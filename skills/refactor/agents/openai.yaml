@@ -1,5 +1,5 @@
 interface:
-  display_name: "SuperMatt: Refactor"
+  display_name: "Factory: Refactor"
   short_description: "Clean up a ticket's code, then document it"
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 interface:
-  display_name: "SuperMatt: PR"
+  display_name: "Factory: PR"
   short_description: "Push and open a pull request, never merge"
 policy:
   allow_implicit_invocation: false

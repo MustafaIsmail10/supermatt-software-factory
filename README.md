@@ -27,7 +27,7 @@ You run each step yourself, and each one stops when its own work is done.
 
 | Host | Form |
 | --- | --- |
-| Claude Code plugin | `/supermatt:<name>` |
+| Claude Code plugin | `/factory:<name>` |
 | Claude Code linked skill | `/<name>` |
 | Codex | `$<name>` |
 
@@ -59,7 +59,7 @@ Model-invoked:
 In Claude Code, install from this repository:
 
 ```text
-/plugin install supermatt --marketplace MustafaIsmail10/supermatt-software-factory
+/plugin install factory --marketplace MustafaIsmail10/supermatt-software-factory
 ```
 
 Or load a working copy as a plugin:

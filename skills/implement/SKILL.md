@@ -44,6 +44,6 @@ Then tick each acceptance criterion you verified in the ticket, set `Status: don
 
 ## 5. Stop
 
-Report in a few lines: the ticket, what now works, the checks you ran and their results, the size of the diff, the skills you loaded, and anything you noticed outside the ticket. Then name the next step: `/review` in Claude Code (`/supermatt:review` from the plugin) or `$review` in Codex.
+Report in a few lines: the ticket, what now works, the checks you ran and their results, the size of the diff, the skills you loaded, and anything you noticed outside the ticket. Then name the next step: `/review` in Claude Code (`/factory:review` from the plugin) or `$review` in Codex.
 
 Do not review, refactor, or open a pull request here.

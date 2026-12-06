@@ -58,7 +58,7 @@ Iterate until the user approves the breakdown.
 
 Write one file per ticket to `.factory/tickets/<slug>/<NN>-<name>.md`, numbered from `01` in dependency order (blockers first), using the template below. Never write one combined file.
 
-Then stop. Tell the user to run `implement` on the first ticket in a fresh context, one ticket per session: `/implement <slug>` in Claude Code (`/supermatt:implement <slug>` from the plugin) or `$implement <slug>` in Codex.
+Then stop. Tell the user to run `implement` on the first ticket in a fresh context, one ticket per session: `/implement <slug>` in Claude Code (`/factory:implement <slug>` from the plugin) or `$implement <slug>` in Codex.
 
 <ticket-template>
 

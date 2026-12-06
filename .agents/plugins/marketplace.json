@@ -1,11 +1,11 @@
 {
-  "name": "supermatt",
+  "name": "factory",
   "interface": {
-    "displayName": "SuperMatt"
+    "displayName": "Factory"
   },
   "plugins": [
     {
-      "name": "supermatt",
+      "name": "factory",
       "source": {
         "source": "local",
         "path": "./"

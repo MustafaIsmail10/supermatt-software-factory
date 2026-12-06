@@ -6,7 +6,7 @@ Two hosts load this tree: Claude Code and Codex. Use this contract whenever a sk
 
 | Host | Human invocation |
 | --- | --- |
-| Claude Code plugin | `/supermatt:<name>` |
+| Claude Code plugin | `/factory:<name>` |
 | Claude Code linked skill | `/<name>` |
 | Codex | `$<name>` |
 

@@ -66,4 +66,4 @@ End with a one-line count by severity and the verdict: **Not ready** with any P0
 
 ## 4. Fix what the user picks
 
-Fix only the findings the user names. A fix that changes behavior gets a test first. Run the repository's full checks, read the output, and commit the fixes by the repo's convention, naming the ticket path. Then report each picked finding with the commit that fixed it, and name the next step: `/refactor` in Claude Code (`/supermatt:refactor` from the plugin) or `$refactor` in Codex.
+Fix only the findings the user names. A fix that changes behavior gets a test first. Run the repository's full checks, read the output, and commit the fixes by the repo's convention, naming the ticket path. Then report each picked finding with the commit that fixed it, and name the next step: `/refactor` in Claude Code (`/factory:refactor` from the plugin) or `$refactor` in Codex.

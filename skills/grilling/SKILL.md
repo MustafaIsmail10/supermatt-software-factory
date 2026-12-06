@@ -111,4 +111,4 @@ Ask only questions whose answer changes what gets built, what gets measured, or 
 
 ## Done
 
-The session is done when the frontier is empty and the user confirms you have reached a shared understanding. Set `Status: ready-for-spec` in the session file, then tell the user to run `to-spec` with the slug: `/to-spec <slug>` in Claude Code (`/supermatt:to-spec <slug>` from the plugin) or `$to-spec <slug>` in Codex.
+The session is done when the frontier is empty and the user confirms you have reached a shared understanding. Set `Status: ready-for-spec` in the session file, then tell the user to run `to-spec` with the slug: `/to-spec <slug>` in Claude Code (`/factory:to-spec <slug>` from the plugin) or `$to-spec <slug>` in Codex.
