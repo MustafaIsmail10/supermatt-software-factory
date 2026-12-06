@@ -1,0 +1,3 @@
+interface:
+  display_name: "SuperMatt: Python Best Practices"
+  short_description: "Typing, errors, testing, and tooling for Python"

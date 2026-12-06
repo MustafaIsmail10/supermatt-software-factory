@@ -1,3 +1,5 @@
 interface:
   display_name: "SuperMatt: PR"
-  short_description: "Write a PR body that's fast to review"
+  short_description: "Push and open a pull request, never merge"
+policy:
+  allow_implicit_invocation: false

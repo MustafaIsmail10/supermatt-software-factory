@@ -12,7 +12,7 @@ license: MIT
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, read the glossary (`docs/agents/domain.md` gives the layout; by default `GLOSSARY.md` at the root, if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When exploring the codebase, read the glossary (`GLOSSARY.md` at the root, if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
 **Start from prior attempts.** If the user says they have been trying, ask what they tried before you start, so you skip their dead ends. If they link an issue, read the whole thread, latest comments first: they often carry newer repro steps or a different suspect. Run `git log --oneline -10 -- <file>` on the files you read to see what changed recently.
 
@@ -160,11 +160,11 @@ Write the regression test **before the fix**, but only if there is a **correct s
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
 
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Report it to the user in Phase 6, and tell them to run `/improve-architecture` in Claude linked installs or Cursor, `/supermatt:improve-architecture` from the Claude plugin, `$improve-architecture` in Codex, or `/skill:improve-architecture` in OMP to find where the seam should go.
+**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Report it to the user in Phase 6: finding where the seam should go is a refactor ticket of its own.
 
 For each confirmed in-scope instance with a correct seam:
 
-1. A seam is pre-agreed only if the spec or issue names it or the user explicitly confirmed it. Obtain confirmation for a newly discovered seam before writing tests. Then load and follow the `tdd` skill through the host's skill mechanism and turn the minimised repro into its failing test at that seam.
+1. A seam is pre-agreed only if the spec or issue names it or the user explicitly confirmed it. Obtain confirmation for a newly discovered seam before writing tests. Then turn the minimised repro into a failing test at that seam, written the way the language's **Best practices** skill in [the language table](../../references/languages.md) says to test.
 2. Apply the fix, and only the fix. A refactor bundled in hides which change turned the loop green.
 
 After applying all confirmed in-scope fixes, rerun the Phase 1 feedback loop against the original (un-minimised) scenario. Use that result to judge the combined fix.
@@ -177,7 +177,7 @@ After **2-3 dead hypotheses or 3 failed fixes**, the diagnosis is what is wrong.
 
 | Pattern | Diagnosis | Next move |
 | --- | --- | --- |
-| Hypotheses point at different subsystems | Design problem, not a local bug | Stop, present the findings, and suggest `/improve-architecture` in Claude linked installs or Cursor, `/supermatt:improve-architecture` from the Claude plugin, `$improve-architecture` in Codex, or `/skill:improve-architecture` in OMP |
+| Hypotheses point at different subsystems | Design problem, not a local bug | Stop, present the findings, and suggest a refactor ticket for the design problem |
 | Evidence contradicts itself | Wrong mental model of the code | Re-read the path from its entry point, assuming nothing |
 | Works locally, fails in CI/prod | Environment difference | Compare config, dependencies, data, timing |
 | Fix works but the prediction was wrong | Symptom fix; the cause is still active | Keep investigating |
@@ -192,5 +192,4 @@ Required before declaring done:
 - [ ] Throwaway debug harnesses deleted (or moved to a clearly-marked debug location)
 - [ ] The full test suite passes
 - [ ] The fix is committed, together with the regression test when a correct seam exists; otherwise the missing seam is reported as above. The commit message states the hypothesis that turned out correct, so the next debugger learns.
-- [ ] The fix passes QA, unless an outer flow (such as `implement`) runs QA on this diff itself: write the bug report or captured symptom to a file in the OS temporary directory, then load and follow the `qa` skill through the host's skill mechanism, with the commit you recorded in Phase 5 as the fixed point and that file as the request. A fail is a symptom the fix left behind: take it back to Phase 3.
-- [ ] The fix is reviewed, unless an outer flow (such as `implement`) reviews this diff itself: load and follow the `code-review` skill through the host's skill mechanism, with the commit you recorded in Phase 5 as the fixed point and, as the spec, the bug report file (write it now if the QA step was skipped). Fix every verified finding, at every severity, in the same turn, and commit the fixes. When the aggregate carries one, send the aggregate together with the first fix's tool call: a message with no tool call ends the turn and leaves the fixes to the user.
+- [ ] The fix is reviewed, unless an outer flow reviews this diff itself: tell the user to run `review` (`/review` in Claude Code, `/supermatt:review` from the plugin, `$review` in Codex) on the fix

@@ -1,6 +1,8 @@
 ---
 name: pr
-description: "The shape of a pull request body: a summary diagram, before/after evidence, and merge danger. Use when opening a PR, writing or rewriting a PR description, or when another flow needs a PR body."
+description: "Push the branch and open a pull request whose body shows a summary diagram, before/after evidence, and merge danger. Never merges."
+argument-hint: "[title hint]"
+disable-model-invocation: true
 metadata:
   credits-skill: show-me
   credits-author: Dex Horthy
@@ -9,7 +11,16 @@ metadata:
 license: MIT
 ---
 
-Use this template for writing the PR body:
+Push the current branch and open a pull request for it, then stop. Never merge it, and never commit onto the default branch.
+
+1. Run `git status --short --branch`, `git log --oneline origin/HEAD..HEAD`, and `git diff origin/HEAD...HEAD`, and read the whole diff and every untracked file before writing anything. Read the tickets the commits name and their spec.
+2. Scan the working changes, untracked files, and every outgoing commit for credentials, tokens, private keys, and any value that does not belong in this repository. If you find one, stop, push nothing, and report it without showing the value.
+3. On the default branch, create a branch named by the repo's convention first. Commit any uncommitted work by the repo's convention, staging explicit paths instead of `git add -A`. That includes the `.factory/` files for this work.
+4. Run `git push -u origin HEAD` with a 10-minute timeout: a pre-push hook can run the whole test suite.
+5. Create the pull request with `gh pr create`, or update the one this branch already has. The title is one commit subject, in the repo's convention, that covers the whole branch. Use the repository's pull request template when it has one, otherwise the template below. Link the spec and the tickets the branch finishes by their `.factory/` paths.
+6. Report the pull request URL and stop. Merging is the user's call.
+
+Use this template for the PR body:
 
 ```markdown
 ## Summary
@@ -34,7 +45,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from the glossary (`docs/agents/domain.md` gives the layout; by default `GLOSSARY.md`).
+Skip all preambles and keep prose brief. Use the user's domain language, from the spec and from `GLOSSARY.md` where the repo has one.
 
 ### Summary
 
@@ -156,6 +167,8 @@ Place each visual next to the short text it supports. Keep only the calls, files
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
 ### Evidence
+
+For an experiment, the evidence is the result: the numbers from the spec's **Results plan** next to the baseline and the success criterion, with the command and commit that produced them.
 
 Concrete evidence that the change works. Show a before and after when both were captured. For a rewrite, preserve the supplied evidence and its limits; rewriting the description does not establish that checks ran. If a before state or executable check is unavailable or not applicable, say which evidence is missing and why, report only observed results, and leave the verification gap explicit.
 

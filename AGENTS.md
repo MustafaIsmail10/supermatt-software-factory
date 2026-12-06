@@ -1,43 +1,27 @@
-Each skill is a directory directly under `skills/` (`skills/<name>/SKILL.md`), never nested deeper: Codex rejects nested skills, and Claude Code, Cursor, and OMP ship the same canonical tree. The plugin ships every skill in `skills/`.
+This repository is a personal skill set for Claude Code and Codex, forked from SuperMatt. Its product is prose: each skill is `skills/<name>/SKILL.md` plus `agents/openai.yaml` (Codex picker metadata).
 
-Every skill must have an entry in the top-level `README.md`, under **Engineering** (daily code work) or **Productivity** (daily non-code workflow tools), that links the skill name to its `SKILL.md`. Each section groups its entries into **User-invoked** and **Model-invoked**.
+## The flow
 
-When a change affects setup, workflows, commands, data handling, or release behavior, update the relevant README, contributor, privacy, glossary, and agent documentation in the same change. Describe capability fallbacks and issue closure consistently with the skills that own them.
+`grilling` → `to-spec` → `to-tickets` → `implement` → `review` → `refactor` → `pr`
 
-Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`) or model-invoked. Claude Code, Codex, and Cursor enforce explicit-only metadata; OMP catalog hiding is not an authorization boundary. See [.agents/invocation.md](./.agents/invocation.md) and [references/harnesses.md](./references/harnesses.md).
+Each step is run by the user and stops when its own work is done: no skill runs the next one. The flow covers research, experiments, and development, and keeps its files in the repository being worked on, under `.factory/` (`grilling/`, `specs/`, `tickets/`), as [references/harnesses.md](./references/harnesses.md) lays out.
 
-Any skill change must preserve the Claude Code, Codex, Cursor, and OMP implications in the harness contract: human invocation syntax, model-side composition, capability fallbacks, active-model family resolution, and honest reporting of unavailable independence. Do not infer model family from the harness name.
+The flow skills carry no language rules. [references/languages.md](./references/languages.md) maps a language to its architecture, best-practices, and docs skills, and the flow skills load from that table. Supporting a new language means adding its skills and one row there.
 
-[`ask-supermatt`](./skills/ask-supermatt/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `ask-supermatt`'s `SKILL.md` and update it so the map stays accurate: a new skill it never mentions, or a stale one it still routes to, is a router that lies.
+## Rules for a change
 
-Record every change to a shipped skill under **Unreleased** in `CHANGELOG.md`. Ordinary fixes and features keep the plugin version unchanged and their notes under Unreleased. The maintainer decides when to cut a release: only an explicit release request authorizes a version bump, dated release notes, a tag, or publication. Committing, pushing, and merging ordinary changes do not authorize a release. The Claude manifest holds the only `version`: the Claude Code catalog (`.claude-plugin/marketplace.json`), Codex catalog (`.agents/plugins/marketplace.json`), and Cursor manifest (`.cursor-plugin/plugin.json`) must not set one. The Claude Code and Codex catalogs must list the same plugins.
+Each skill is a directory directly under `skills/`, never nested deeper: Codex rejects nested skills. The plugin ships every skill in `skills/`.
 
-For an explicitly requested release, bump `version` in `.claude-plugin/plugin.json` (semver: PATCH for fixes, MINOR for new skills or features, MAJOR for removals or renames; before 1.0.0, a removal or rename bumps MINOR) through a pull request. Once that release PR merges, run `scripts/release.sh` on an up-to-date `main`. It creates the signed `v<version>` tag, pushes it, opens a GitHub Release from that version's `CHANGELOG.md` section, and pushes the release to the `directory` branch. The released plugin directory tracks that branch and holds each release without `scripts/`, `tests/`, and `.github/`: never commit to it by hand. Only the maintainer's account can create `v*` tags: an agent that cannot run it (another account, a denied tool call) hands the maintainer `sh scripts/release.sh` to run instead of stopping at the merge.
+Every skill has an entry in the top-level `README.md` that links its name to its `SKILL.md`.
 
-When preparing that requested release, move the Unreleased entries into a dated `## [X.Y.Z]` section of `CHANGELOG.md` and add its compare link in the version-bump PR, since that section becomes the GitHub Release notes and `scripts/release.sh` refuses a version without one.
+Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`) or model-invoked. See [.agents/invocation.md](./.agents/invocation.md).
 
-Deprecate a user-reachable skill before you remove or rename it. Ship one release where the old name still works as a stub `SKILL.md` that names the replacement and the version that removes the stub, and list it under **Deprecated** in `CHANGELOG.md`. Remove the stub in a later release and list it under **Removed**.
+A skill that loads another skill, tells the user to run one, or leans on a host capability follows [references/harnesses.md](./references/harnesses.md), so it works in both Claude Code and Codex.
 
-The `CHANGELOG.md` Unreleased section keeps one entry per skill: fold a new change to a skill into that skill's existing entry instead of adding another line, so the changelog stays compact.
+A change to how the flow fits together (a step added, renamed, or removed, or a `.factory/` file whose shape changes) updates every skill that reads or writes that file, the README, and this file in the same change.
 
-To (re)link every skill into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill. The script only links current skills. After a removal or rename, inspect the old links and retire only confirmed stale symlinks whose targets belong to this checkout. Leave unrelated links intact; the maintainer-only linker stays unchanged.
+Record every change to a skill under **Unreleased** in `CHANGELOG.md`, one entry per skill.
 
-No em-dashes anywhere in this repo's prose (`SKILL.md` files, docs, `README.md`, `CHANGELOG.md`, ADRs, changesets, code comments). Where a sentence reaches for one, rewrite it instead with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants; never do a blind character substitution.
+To (re)link every skill into the local skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo. Re-run it after adding, removing, or renaming a skill, and remove the stale links a removal leaves behind.
 
-## Agent skills
-
-### Issue tracker
-
-Track issues and specs in GitHub Issues for `svyatov/supermatt`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Use the seven default SuperMatt triage labels. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-This repository has a single domain context. See `docs/agents/domain.md`.
-
-### External peers
-
-Run reviews on the current host. See `docs/agents/cross-model.json`.
+No em-dashes or en-dashes anywhere in this repo's prose (the pre-commit hook rejects them). Where a sentence reaches for one, rewrite it with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants.

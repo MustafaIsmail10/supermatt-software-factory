@@ -1,7 +1,7 @@
 ---
 name: refactor
-description: "Refactor code at method, file, or project scope. Assesses first and stops when the code is already clean, routes architecture problems elsewhere, and gates edits on test coverage. Language-agnostic."
-argument-hint: "[method, file, path, or 'the changes on this branch since <ref>']"
+description: "Clean up the code of a ticket, branch, file, or method without changing behavior, then document it. Assesses first and stops when the code is already clean, and gates edits on test coverage."
+argument-hint: "[ticket path, spec slug, method, file, or path]"
 disable-model-invocation: true
 metadata:
   credits-skill: refactor, refactor-plan, refactor-method-complexity-reduce, reducing-entropy
@@ -12,9 +12,9 @@ license: MIT
 
 # Refactor
 
-Improve code structure without changing behavior. Works at three scopes: **project**, **file**, or **method**. Starts by assessing whether refactoring is even warranted: if the code is already clean, say so and stop.
+Improve code structure without changing behavior, then document what the change touched. Works at three scopes: **project**, **file**, or **method**. Starts by assessing whether refactoring is even warranted: if the code is already clean, say so and go straight to the docs in Step 6.
 
-**Refactoring vs architecture:** this skill handles code-level improvements: complexity, duplication, naming, dead code, method extraction. If the assessment shows that the real problem is module boundaries, coupling between packages, or shallow modules that need deepening, say so. That is an architecture problem this skill won't fix: tell the user to run `/improve-architecture` in Claude linked installs or Cursor, `/supermatt:improve-architecture` from the Claude plugin, `$improve-architecture` in Codex, or `/skill:improve-architecture` in OMP.
+**Refactoring vs architecture:** this skill handles code-level improvements: complexity, duplication, naming, dead code, method extraction. If the assessment shows that the real problem is module boundaries, coupling between packages, or shallow modules that need deepening, say so and name the boundary. That is an architecture problem this skill won't fix: it wants its own refactor ticket, drawn up under the **Architecture** skill in [the language table](../../references/languages.md).
 
 ## Philosophy
 
@@ -42,13 +42,14 @@ Infer from the user's request:
 |---------|-------|
 | "refactor this method/function" or a specific symbol name | **method** |
 | "refactor this file" or a file path | **file** |
-| "refactor this project/codebase" or no specific target | **project** |
+| "refactor this project/codebase" | **project** |
+| a ticket path, a spec slug, or no target at all | **file**, over the ticket's changes |
 
-"The changes on this branch since `<ref>`" is file scope over each file in `git diff --name-only <ref>...HEAD`, judged on the changed code. If the scope is still ambiguous, ask the user, with the three scopes as the options.
+A ticket's changes are each file in `git diff --name-only <base>`, judged on the changed code, where `<base>` is the ticket's `Base:` line. A slug means the most recently finished ticket in `.factory/tickets/<slug>/`. No target means the most recently finished ticket whose `Base:` is an ancestor of `HEAD`, and without one, the changes since the merge-base with the default branch. Name the ticket and base you settled on in one line. If the scope is still ambiguous, ask the user.
 
 ## Step 2: Assess whether refactoring is warranted
 
-**This step is mandatory.** Read the target code and evaluate it against the criteria below. The default verdict is **Clean**: only escalate when there's clear evidence.
+**This step is mandatory.** Find the target's language and load its **Best practices** skill from [the language table](../../references/languages.md). Read the target code and evaluate it against that skill and the criteria below. The default verdict is **Clean**: only escalate when there's clear evidence.
 
 ### Method scope
 
@@ -80,15 +81,15 @@ Read the ranked candidates through subagents, one per area, each returning findi
 
 ### Planned and settled work
 
-Before you list any finding, read each issue the target's commits reference, with its comments, through the **Read an issue** operation in `docs/agents/issue-tracker.md`. Drop a finding that a comment already settled, such as a user's answer to the same question during `implement`, and name that comment in the verdict.
+Before you list any finding, read the ticket and the `todo` tickets beside it in `.factory/tickets/<slug>/`. Drop a finding that the ticket or its spec records as a decision, and say so in the verdict.
 
-A finding that removes an indirection (a function where a value would do, a parameter, a hook, a seam) can take out what the next planned change needs. Before you list one, also read the open children of those issues' parent issue. Drop a finding that a planned issue needs, and name that issue in the verdict.
+A finding that removes an indirection (a function where a value would do, a parameter, a hook, a seam) can take out what the next planned change needs. Drop a finding that a `todo` ticket needs, and name that ticket in the verdict.
 
 ### The verdict
 
 | Rating | Meaning | Action |
 |--------|---------|--------|
-| **Clean** | No meaningful improvements available | Tell the user the code looks good and end the run there. **Stop here** unless they provide a specific reason to continue. An item worth offering the user makes the verdict Minor. |
+| **Clean** | No meaningful improvements available | Tell the user the code looks good and go to Step 6. **Change no code** unless they provide a specific reason to continue. An item worth offering the user makes the verdict Minor. |
 | **Minor** | Small improvements possible (naming, minor duplication) | List findings. Recommend applying them or leaving the code as is, give the deciding reason, then ask. These are optional. |
 | **Significant** | Clear code smells or structural issues | List findings with priorities. Proceed to Step 3. |
 | **Critical** | Major structural problems blocking maintainability | List findings urgently. Proceed to Step 3. |
@@ -97,7 +98,7 @@ A finding that removes an indirection (a function where a value would do, a para
 
 **User override:** if the user provides a specific reason to refactor code rated Clean (e.g., "I know it looks fine but I want to extract this into smaller functions"), proceed with their request, but scope the changes strictly to what they asked for. Don't expand into a broader refactoring.
 
-**Architecture signal:** if the assessment shows problems that are really about module boundaries (tightly coupled packages, shallow modules, missing abstractions at the architectural level), say so: refactoring code inside a badly-bounded module won't fix the real problem. Tell the user to run `/improve-architecture` in Claude linked installs or Cursor, `/supermatt:improve-architecture` from the Claude plugin, `$improve-architecture` in Codex, or `/skill:improve-architecture` in OMP.
+**Architecture signal:** if the assessment shows problems that are really about module boundaries (tightly coupled packages, shallow modules, missing abstractions at the architectural level), say so: refactoring code inside a badly-bounded module won't fix the real problem. Name the boundary and tell the user it wants its own refactor ticket.
 
 ## Step 3: Plan
 
@@ -156,7 +157,7 @@ Present the plan through the host's native approval mechanism when exposed, othe
 
 1. Search for test files covering the target code (look for test files matching the module/class name, grep for the function name in test directories).
 2. If tests exist, note which behaviors they cover and run the affected tests against the unchanged code. Record the command and result as the baseline. If it fails or flakes, stop and report the failure; resolve it or agree its handling with the user before editing. Do not attribute an existing failure to a refactor or use it as regression evidence. Proceed to Step 4 only with a usable baseline.
-3. If tests are missing or sparse, **stop and tell the user.** Refactoring without tests risks silently changing business logic. Ask whether to write characterization tests first or proceed without them. To write them, load and follow the `tdd` skill through the host's skill mechanism and use its characterization tests in their own `test:` commit.
+3. If tests are missing or sparse, **stop and tell the user.** Refactoring without tests risks silently changing business logic. Ask whether to write characterization tests first or proceed without them. To write them, pin the current behavior at the target's public interface, the way the best-practices skill says to test, and commit those tests on their own before any structural change.
 
 Judge coverage over the code you are about to change, not over the repository. A repo at 85% overall tells you nothing if the target sits in the untested 15%.
 
@@ -232,3 +233,19 @@ After refactoring:
 2. **Run all tests** that cover the refactored code. Read the actual output; a command that exited is not a suite that passed. If any fail, fix your refactoring, not the tests.
 3. **Confirm behavior is unchanged**: same inputs produce same outputs. If tests were written in Step 3.5, they serve as the proof.
 4. **Check the result**: re-evaluate the code against Step 2 criteria. The verdict should be **Clean** or **Minor**. If only Minor issues remain, note them but do not re-enter the refactoring loop.
+
+## Step 6: Document
+
+Run this step whatever the verdict was, once any refactoring is verified.
+
+Load the **Docs** skill for the target's language from [the language table](../../references/languages.md) and document what the ticket's changes touched:
+
+- every public module, class, and function the changes added or altered;
+- a comment where the code cannot show why it does something;
+- the README or usage docs, where what a user runs or sees changed.
+
+Document what the code does now, never what it used to do or how it got here. Delete a comment or docstring the changes made false. Leave code outside the ticket's changes alone.
+
+Run the checks again, then commit the docs on their own as `docs:`, naming the ticket path.
+
+Finish with the verdict, each commit you made, and the next step: `/pr` in Claude Code (`/supermatt:pr` from the plugin) or `$pr` in Codex.

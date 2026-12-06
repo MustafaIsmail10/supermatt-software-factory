@@ -3,7 +3,7 @@
   "name": "supermatt",
   "displayName": "SuperMatt",
   "version": "0.25.2",
-  "description": "The best of Matt Pocock's Skills, Superpowers, and Compound Engineering. One complete, simple, supercharged SDLC system for your coding agent.",
+  "description": "A personal flow for research, experiments, and development: grilling, to-spec, to-tickets, implement, review, refactor, pr. Forked from SuperMatt.",
   "author": {
     "name": "Leonid Svyatov and Matt Pocock"
   },

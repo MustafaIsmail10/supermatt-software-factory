@@ -2,7 +2,7 @@
 
 Named signs of a shallow or leaky module. Use these names when you record friction or write up a deepening candidate.
 
-These flags are about module design. Code-level smells (names, duplication, feature envy) belong to the smell baseline in the `code-review` skill.
+These flags are about module design. Code-level smells (names, duplication, feature envy) belong to the `refactor` skill's assessment.
 
 | Flag | What it looks like |
 |---|---|

@@ -1,5 +1,0 @@
-interface:
-  display_name: "SuperMatt: Orchestrate"
-  short_description: "Run GitHub, Linear or local queues with workers"
-policy:
-  allow_implicit_invocation: false

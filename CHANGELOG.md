@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The fork now holds one personal flow for Claude Code and Codex: `grilling` → `to-spec` → `to-tickets` → `implement` → `review` → `refactor` → `pr`. Its files live under `.factory/` in the repository being worked on, and no issue tracker is involved.
+- `grilling`: gives a reading list of papers it opened, covers what, how, and results, and keeps a resumable session in `.factory/grilling/`.
+- `to-spec`: writes an experiment or feature spec to `.factory/specs/` and deletes the grilling session it came from.
+- `to-tickets`: loads the language's architecture skill, puts refactor tickets first, caps every ticket at 500 lines, and writes to `.factory/tickets/`.
+- `implement`: builds one ticket under the language's best-practices skill, records its base commit, and stops without reviewing.
+- `review`: replaces `code-review`. One reader, four passes (ticket and spec, correctness, language, experiment validity), and it fixes only the findings the user picks.
+- `refactor`: defaults to a ticket's changes and ends with a docs step under the language's docs skill.
+- `pr`: now pushes and opens the pull request itself, and never merges.
+
+### Added
+
+- `python-architecture`, `python-best-practices`, `python-google-docstrings`: the Python row of `references/languages.md`.
+
+### Removed
+
+- Every skill outside the flow, the Cursor and OMP adapters, the issue-tracker setup, the release scripts, and the Codex evaluation harness.
+
 ## [0.25.2] - 2026-12-04
 
 ### Fixed

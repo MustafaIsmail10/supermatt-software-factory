@@ -1,0 +1,5 @@
+interface:
+  display_name: "SuperMatt: Review"
+  short_description: "Review a ticket's diff and report findings"
+policy:
+  allow_implicit_invocation: false
