@@ -30,6 +30,6 @@ sh tests/link-skills.test.sh
 
 **One tree, two hosts.** Claude Code and Codex load the same `skills/` directory through `.claude-plugin/` and `.agents/plugins/marketplace.json`. `references/harnesses.md` is the contract for per-host invocation syntax, loading another skill, capability fallbacks, and the `.factory/` layout. Read it before editing how a skill calls another skill or asks the user to run one.
 
-**The flow is seven user-invoked skills joined by files.** `grilling` writes `.factory/grilling/<slug>.md`, `to-spec` turns it into `.factory/specs/<slug>.md`, and `to-tickets` writes `.factory/tickets/<slug>/<NN>-<name>.md`. `implement` records a `Base:` commit in the ticket it builds, and `review` and `refactor` read their diff from that line. A change to one of these file shapes touches every skill that reads it.
+**The flow is skills joined by files.** `grilling` writes `.factory/grilling/<slug>.md` and `research` writes `.factory/research/<slug>.md`. `to-spec` turns either into `.factory/specs/<slug>.md`, and `to-tickets` writes `.factory/tickets/<slug>/<NN>-<name>.md`. `implement` records a `Base:` commit in the ticket, then runs the build (`skills/implement/BUILD.md`), `review`, and `refactor` in subagents, which read their diff from that line. A change to one of these file shapes touches every skill that reads it.
 
 **Language rules live outside the flow.** `references/languages.md` maps a language to its architecture, best-practices, and docs skills. The flow skills name the column they need and never a language skill directly.

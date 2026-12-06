@@ -6,13 +6,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
-- The fork now holds one personal flow for Claude Code and Codex: `grilling` → `to-spec` → `to-tickets` → `implement` → `review` → `refactor` → `pr`. Its files live under `.factory/` in the repository being worked on, and no issue tracker is involved.
-- `grilling`: gives a reading list of papers it opened, covers what, how, and results, and keeps a resumable session in `.factory/grilling/`.
-- `to-spec`: writes an experiment or feature spec to `.factory/specs/` and deletes the grilling session it came from.
+- The fork now holds one personal flow for Claude Code and Codex: `grilling` or `research` → `to-spec` → `to-tickets` → `implement` → `pr`. Its files live under `.factory/` in the repository being worked on, and no issue tracker is involved.
+- `grilling`: is for development only. It covers what, how, and checking, and keeps a resumable session in `.factory/grilling/`. Reading lists and experiment design moved to `research`.
+- `research`: also designs experiments. It reads the primary sources, drafts the design from them, settles the open decisions with the user, and keeps a resumable file in `.factory/research/`.
+- `to-spec`: writes a feature spec from a grilling session, which it deletes, or an experiment spec from a research file, which it keeps and marks `specced`.
 - `to-tickets`: loads the language's architecture skill, puts refactor tickets first, caps every ticket at 500 lines, and writes to `.factory/tickets/`.
-- `implement`: builds one ticket under the language's best-practices skill, records its base commit, and stops without reviewing.
-- `review`: replaces `code-review`. One reader, four passes (ticket and spec, correctness, language, experiment validity), and it fixes only the findings the user picks.
-- `refactor`: defaults to a ticket's changes and ends with a docs step under the language's docs skill.
+- `implement`: orchestrates one ticket through build, review, fix, and refactor, each in its own sub-agent. It records the ticket's base commit, has every P0 and P1 finding fixed, and reports the rest for the user to pick.
+- `review`: replaces `code-review`. One reader, four passes (ticket and spec, correctness, language, experiment validity), and it fixes only the findings the user picks. Now model-invoked, so `implement` can run it in a sub-agent, where it returns the report or fixes the findings it is given.
+- `refactor`: defaults to a ticket's changes and ends with a docs step under the language's docs skill. Now model-invoked, so `implement` can run it in a sub-agent, where its user gates resolve themselves.
 - `pr`: now pushes and opens the pull request itself, and never merges.
 
 ### Added

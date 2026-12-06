@@ -1,5 +1,5 @@
 interface:
   display_name: "Factory: To Spec"
-  short_description: "Turn a grilling session into a spec"
+  short_description: "Turn grilling or research into a spec"
 policy:
   allow_implicit_invocation: false

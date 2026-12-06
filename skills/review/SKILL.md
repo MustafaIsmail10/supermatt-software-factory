@@ -1,8 +1,7 @@
 ---
 name: review
-description: "Review the changes of a ticket or branch against the ticket, the spec, and the language's skills, report findings, and fix the ones the user picks."
+description: "Review the changes of a ticket or branch against the ticket, the spec, and the language's skills, report findings, and fix the ones the user picks. Use when the user asks to review a ticket, a diff, or a branch, or when `implement` hands over a ticket for its review or fix stage."
 argument-hint: "[ticket path, spec slug, or fixed point such as a commit or branch]"
-disable-model-invocation: true
 metadata:
   credits-skill: ce-code-review
   credits-author: Every
@@ -11,6 +10,8 @@ license: MIT
 ---
 
 Review a change, report what is wrong with it, and change nothing until the user picks what to fix.
+
+**Run by `implement`.** `implement` runs this skill in sub-agents, where there is no user to ask, and its brief stands in for the user's pick. Asked for the report, do steps 1 to 3 and return the report whole, without the closing question. Asked to fix named findings, do step 4 on exactly those, and return each with the commit that fixed it or the reason it stays unfixed. Either way, name no next step.
 
 ## 1. Pin the diff
 

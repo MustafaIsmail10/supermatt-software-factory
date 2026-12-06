@@ -5,23 +5,28 @@ A personal skill set for Claude Code and Codex: one flow for research, experimen
 ## The flow
 
 ```text
-grilling  →  to-spec  →  to-tickets  →  implement  →  review  →  refactor  →  pr
-                                        └────── once per ticket ──────┘
+grilling (development)  ─┐
+                         ├→  to-spec  →  to-tickets  →  implement  →  pr
+research (experiments)  ─┘                              └ once per ticket
 ```
 
-You run each step yourself, and each one stops when its own work is done.
+You run each step yourself, and each one stops when its own work is done. `grilling` and `research` are independent: start from whichever fits the work. `implement` takes a ticket through build, review, fix, and refactor, each in its own sub-agent.
 
 | Step | What it does | Writes |
 | --- | --- | --- |
-| [grilling](./skills/grilling/SKILL.md) | Gives you the papers to read, then interviews you until what you are building, the general how, and the results you want are all settled. Resumable. | `.factory/grilling/<slug>.md` |
-| [to-spec](./skills/to-spec/SKILL.md) | Turns the session into an experiment or feature spec and deletes the session. | `.factory/specs/<slug>.md` |
+| [grilling](./skills/grilling/SKILL.md) | For development: interviews you until what you are building, the general how, and how you will check it are all settled. Resumable. | `.factory/grilling/<slug>.md` |
+| [research](./skills/research/SKILL.md) | For research and experiments: investigates a question against primary sources and, for an experiment, designs it with you. Resumable. | `.factory/research/<slug>.md` |
+| [to-spec](./skills/to-spec/SKILL.md) | Turns a grilling session into a feature spec, or a research design into an experiment spec. | `.factory/specs/<slug>.md` |
 | [to-tickets](./skills/to-tickets/SKILL.md) | Splits the spec into small tickets under the language's architecture skill: refactoring first, none over 500 lines. | `.factory/tickets/<slug>/<NN>-<name>.md` |
-| [implement](./skills/implement/SKILL.md) | Builds one ticket under the language's best-practices skill, runs the checks, and commits. | code, the ticket's status |
-| [review](./skills/review/SKILL.md) | Reviews the ticket's diff against the ticket, the spec, and the language skills, with extra checks for experiments. Fixes what you pick. | fix commits |
-| [refactor](./skills/refactor/SKILL.md) | Cleans up the ticket's code without changing behavior, then documents it. | `refactor:` and `docs:` commits |
+| [implement](./skills/implement/SKILL.md) | Takes one ticket through build, review, fix, and refactor in sub-agents. P0 and P1 findings are fixed, and the rest are reported for you to pick. | code, the ticket's status, fix, `refactor:`, and `docs:` commits |
 | [pr](./skills/pr/SKILL.md) | Pushes the branch and opens the pull request. Never merges. | a pull request |
 
 `.factory/` lives in the repository you are working on and is committed to git.
+
+`implement` runs these two for each ticket, and you can also run them yourself on any ticket, branch, or file:
+
+- [review](./skills/review/SKILL.md): reviews a diff against the ticket, the spec, and the language skills, with extra checks for experiments. Fixes what you pick.
+- [refactor](./skills/refactor/SKILL.md): cleans up code without changing behavior, then documents it.
 
 ## Invoking a skill
 
@@ -49,7 +54,6 @@ User-invoked:
 
 Model-invoked:
 
-- [research](./skills/research/SKILL.md): investigate a question against primary sources and save the findings as Markdown.
 - [diagnosing-bugs](./skills/diagnosing-bugs/SKILL.md): a diagnosis loop for hard bugs and performance regressions.
 - [codebase-design](./skills/codebase-design/SKILL.md): vocabulary for designing deep modules.
 - [writing-for-agents](./skills/writing-for-agents/SKILL.md): how to write skills and other documents an agent reads.

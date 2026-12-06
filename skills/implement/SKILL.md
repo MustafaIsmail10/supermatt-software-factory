@@ -1,12 +1,16 @@
 ---
 name: implement
-description: "Implement one ticket from .factory/tickets, following the best-practices skill for its language, then stop for review."
+description: "Take one ticket from .factory/tickets through build, review, and refactor, each in its own sub-agent, then stop."
 argument-hint: "[ticket path, or spec slug for its next ticket]"
 disable-model-invocation: true
 license: MIT
 ---
 
-Implement exactly one ticket, then stop. Review and refactoring are separate steps the user runs afterwards.
+Take exactly one ticket through **build**, **review**, **fix**, and **refactor**, then stop. You are the orchestrator: every stage runs in its own fresh sub-agent, and you write no code yourself. Each sub-agent gets the ticket path and the brief below, and never a summary of what an earlier stage did: a reviewer that has heard the builder's account shares its blind spots.
+
+Run the stages one after another, never in parallel, and read each one's return before you start the next.
+
+Without sub-agents, follow [the host contract](../../references/harnesses.md): run each stage in a fresh session where possible, otherwise do the stages yourself in this order and say that no independent reviewer was available.
 
 ## 1. Pick the ticket
 
@@ -16,34 +20,51 @@ Implement exactly one ticket, then stop. Review and refactoring are separate ste
 
 Name the ticket you picked before you start. If a blocker is not `done`, or no ticket is eligible, say what waits on what and stop.
 
-Read the ticket in full, then the sections of its spec that it points to or the work needs.
-
-When two acceptance criteria cannot both hold, ask the user which one wins before you write code, and record the answer in the ticket. A conflict resolved in silence comes back as a review finding.
+Read the ticket. When two acceptance criteria cannot both hold, ask the user which one wins before any sub-agent starts, and record the answer in the ticket. A conflict resolved in silence comes back as a review finding.
 
 ## 2. Prepare
 
 On the default branch, create a branch named by the repo's convention. Then record the starting commit in the ticket, as a `Base: <sha>` line under `Status:`, from `git rev-parse HEAD`. `review` and `refactor` read their diff from that line.
 
-Find the language of the code the ticket touches and load the **Best practices** skill for it from [the language table](../../references/languages.md). Follow it for the whole ticket, including how it says to test.
-
 ## 3. Build
 
-Build what the ticket asks and nothing more. An improvement you notice outside the ticket goes in your final message, not in the diff.
+Spawn a sub-agent with this brief, giving [BUILD.md](BUILD.md), the file beside this one, by its absolute path: "Read `<path of BUILD.md>` and follow it for the ticket at `<ticket path>`."
 
-- **`implement` ticket:** write the code and its tests the way the best-practices skill directs.
-- **`refactor` ticket:** behavior stays the same. If the code has no tests, pin its current behavior with tests first and commit them on their own. Then change the structure and leave test files alone, except for a mechanical rename or move: a test that has to change means behavior changed. When a step goes red, revert it and take a smaller step.
-- **`run` ticket:** run the experiment as the spec's **Method** says, and record the results exactly as its **Results plan** says: what, where, and in what format. Report the numbers against the spec's success and stop criteria. Never tune, rerun, or drop a run to improve a result without telling the user.
+When it returns, read the ticket file. If its `Status:` is not `done`, stop here: tell the user what the builder returned (the question, the split it proposes, or the criterion it could not verify) and run no later stage.
 
-Watch the size. If the diff passes 500 lines before the criteria are met, stop, say how far you got, and propose how to split the ticket.
+## 4. Review
 
-## 4. Check and commit
+Spawn a fresh sub-agent with this brief: "Load and follow the `review` skill for the ticket at `<ticket path>`. You are run by `implement`: return the report and fix nothing."
 
-Run the repository's full required checks (tests, linter, type checker, formatter) and read their output: a command that exited is not a check that passed. Run them bare, never through an output filter. Fix what is red.
+Keep the report whole: the user sees it in step 7.
 
-Then tick each acceptance criterion you verified in the ticket, set `Status: done`, and commit the work together with the ticket file. Write the commit message by the repo's convention and name the ticket path in it. Chain the checks and the commit on their exit statuses (`&&`), so a red check stops the commit. A criterion you could not verify stays unticked, the status stays `todo`, and you say why.
+## 5. Fix
 
-## 5. Stop
+With no **P0** or **P1** finding, skip this step.
 
-Report in a few lines: the ticket, what now works, the checks you ran and their results, the size of the diff, the skills you loaded, and anything you noticed outside the ticket. Then name the next step: `/review` in Claude Code (`/factory:review` from the plugin) or `$review` in Codex.
+Spawn a sub-agent with this brief: "Load the `review` skill and follow its step 4 for the ticket at `<ticket path>`. You are run by `implement`. Fix exactly these findings:", then every P0 and P1 finding, copied in full. P2 and P3 findings stay unfixed: they are the user's to pick.
 
-Do not review, refactor, or open a pull request here.
+If a P0 comes back unfixed, stop here and tell the user why, with the report.
+
+## 6. Refactor
+
+Skip this step for a `run` ticket whose diff changed no code.
+
+Spawn a sub-agent with this brief: "Load and follow the `refactor` skill for the ticket at `<ticket path>`. You are run by `implement`."
+
+## 7. Stop
+
+Report to the user:
+
+- the ticket, and what now works;
+- the checks each stage ran and their results;
+- the review's verdict and severity count, and each fixed finding with its commit;
+- every finding left unfixed, in full, with its number;
+- the refactor verdict and its commits;
+- the skills the sub-agents loaded, and anything they noticed outside the ticket.
+
+If the user then names findings to fix, send them to a sub-agent with the step 5 brief.
+
+Then name the next step. While the slug still has `todo` tickets, that is `implement` again: `/implement <slug>` in Claude Code (`/factory:implement <slug>` from the plugin) or `$implement <slug>` in Codex. After the last ticket it is `/pr` (`/factory:pr`, or `$pr` in Codex).
+
+Do not open a pull request here.

@@ -1,8 +1,7 @@
 ---
 name: refactor
-description: "Clean up the code of a ticket, branch, file, or method without changing behavior, then document it. Assesses first and stops when the code is already clean, and gates edits on test coverage."
+description: "Clean up the code of a ticket, branch, file, or method without changing behavior, then document it. Assesses first and stops when the code is already clean, and gates edits on test coverage. Use when the user asks to refactor or clean up code, or when `implement` hands over a ticket for its refactor stage."
 argument-hint: "[ticket path, spec slug, method, file, or path]"
-disable-model-invocation: true
 metadata:
   credits-skill: refactor, refactor-plan, refactor-method-complexity-reduce, reducing-entropy
   credits-author: GitHub; Leonardo Flores
@@ -15,6 +14,15 @@ license: MIT
 Improve code structure without changing behavior, then document what the change touched. Works at three scopes: **project**, **file**, or **method**. Starts by assessing whether refactoring is even warranted: if the code is already clean, say so and go straight to the docs in Step 6.
 
 **Refactoring vs architecture:** this skill handles code-level improvements: complexity, duplication, naming, dead code, method extraction. If the assessment shows that the real problem is module boundaries, coupling between packages, or shallow modules that need deepening, say so and name the boundary. That is an architecture problem this skill won't fix: it wants its own refactor ticket, drawn up under the **Architecture** skill in [the language table](../../references/languages.md).
+
+**Run by `implement`.** `implement` runs this skill in a sub-agent, where there is no user to ask, so every gate below that waits for the user resolves itself:
+
+- A **Minor** verdict: apply the findings you would recommend applying, and return the rest.
+- The Step 3 plan: write it, skip plan mode, and treat it as approved.
+- Missing or sparse tests in Step 3.5: write the characterization tests first. Never refactor without them.
+- A baseline that fails or flakes before you edit: change nothing, and return the failure.
+
+Return the verdict, each commit you made, and anything left undone, and name no next step.
 
 ## Philosophy
 

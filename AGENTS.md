@@ -2,9 +2,11 @@ This repository is a personal skill set for Claude Code and Codex, forked from S
 
 ## The flow
 
-`grilling` → `to-spec` → `to-tickets` → `implement` → `review` → `refactor` → `pr`
+`grilling` or `research` → `to-spec` → `to-tickets` → `implement` → `pr`
 
-Each step is run by the user and stops when its own work is done: no skill runs the next one. The flow covers research, experiments, and development, and keeps its files in the repository being worked on, under `.factory/` (`grilling/`, `specs/`, `tickets/`), as [references/harnesses.md](./references/harnesses.md) lays out.
+The flow has two independent entries: `grilling` for development, and `research` for research and experiment design. Neither loads the other. Each step is run by the user and stops when its own work is done. The one step that runs others is `implement`: it takes a ticket through build, `review`, and `refactor`, each in its own subagent. `review` and `refactor` also run on their own.
+
+The flow keeps its files in the repository being worked on, under `.factory/` (`grilling/`, `research/`, `specs/`, `tickets/`), as [references/harnesses.md](./references/harnesses.md) lays out.
 
 The flow skills carry no language rules. [references/languages.md](./references/languages.md) maps a language to its architecture, best-practices, and docs skills, and the flow skills load from that table. Supporting a new language means adding its skills and one row there.
 
