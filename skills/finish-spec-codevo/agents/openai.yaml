@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory: Finish Spec Codevo"
+  short_description: "Merge the spec branch into its parent"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory: Implement Spec Codevo"
+  short_description: "Run every ticket of a spec on local branches"
+policy:
+  allow_implicit_invocation: false

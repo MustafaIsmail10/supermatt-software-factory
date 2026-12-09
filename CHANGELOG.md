@@ -10,8 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - `grilling`: is for development only. It covers what, how, and checking, and keeps a resumable session in `.factory/grilling/`. Reading lists and experiment design moved to `research`.
 - `research`: also designs experiments. It reads the primary sources, drafts the design from them, settles the open decisions with the user, and keeps a resumable file in `.factory/research/`.
 - `to-spec`: writes a feature spec from a grilling session, which it deletes, or an experiment spec from a research file, which it keeps and marks `specced`.
-- `to-tickets`: loads the language's architecture skill, puts refactor tickets first, caps every ticket at 500 lines, and writes to `.factory/tickets/`. Names `implement` and `implement-spec` as the two ways on.
-- `implement`: orchestrates one ticket through build, review, fix, and refactor, each in its own sub-agent. It records the ticket's base commit, has every P0 and P1 finding fixed, and reports the rest for the user to pick. Now model-invoked, so `implement-spec` can run it per ticket, and a ticket that already has a `Base:` line keeps it.
+- `to-tickets`: loads the language's architecture skill, puts refactor tickets first, caps every ticket at 500 lines, and writes to `.factory/tickets/`. Names `implement`, `implement-spec`, and `implement-spec-codevo` as the three ways on.
+- `implement`: orchestrates one ticket through build, review, fix, and refactor, each in its own sub-agent. It records the ticket's base commit, has every P0 and P1 finding fixed, and reports the rest for the user to pick. Now model-invoked, so `implement-spec` can run it per ticket, and a ticket that already has a `Base:` line keeps it. Run by `implement-spec-codevo`, it has every finding fixed, P2 and P3 included.
 - `review`: replaces `code-review`. One reader, four passes (ticket and spec, correctness, language, experiment validity), and it fixes only the findings the user picks. Now model-invoked, so `implement` can run it in a sub-agent, where it returns the report or fixes the findings it is given.
 - `refactor`: defaults to a ticket's changes and ends with a docs step under the language's docs skill. Now model-invoked, so `implement` can run it in a sub-agent, where its user gates resolve themselves.
 - `pr`: now pushes and opens the pull request itself, and never merges.
@@ -19,6 +19,9 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - `implement-spec`: takes every open ticket of a spec through `implement`, one sub-agent per ticket. Each ticket gets a `ticket/<slug>/<NN>-<name>` branch stacked on the last and a pull request into `spec/<slug>` whose body lists the review's fixed and unfixed findings. Ends the run on a ticket that does not finish, and resumes from the stack on the next run.
+- `implement-spec-codevo`: takes every open ticket of a spec through `implement` on local stacked branches, with no push and no pull request. Every finding is fixed, what waits on the user is recorded under `## Decisions` in the ticket, and the run ends on the spec branch.
+- `review-ticket-codevo`: rebases the next ticket onto the spec branch, resolves the conflicts, and stages the ticket's changes there for the user to review and commit. Run once per ticket.
+- `finish-spec-codevo`: merges the spec branch into the branch it was cut from and resolves the conflicts.
 - `python-architecture`, `python-best-practices`, `python-google-docstrings`: the Python row of `references/languages.md`.
 
 ### Removed

@@ -29,6 +29,16 @@ You run each step yourself, and each one stops when its own work is done. `grill
 - [review](./skills/review/SKILL.md): reviews a diff against the ticket, the spec, and the language skills, with extra checks for experiments. Fixes what you pick.
 - [refactor](./skills/refactor/SKILL.md): cleans up code without changing behavior, then documents it.
 
+### Without pull requests
+
+The Codevo variant keeps a spec's tickets on local branches and pushes nothing. You review each ticket as staged changes on the spec branch instead of as a pull request:
+
+| Step | What it does | Writes |
+| --- | --- | --- |
+| [implement-spec-codevo](./skills/implement-spec-codevo/SKILL.md) | Runs `implement` over every open ticket of a spec on local stacked branches, then leaves you on the spec branch. Every finding is fixed, and what needs your decision is recorded in the ticket. | `spec/<slug>` and `ticket/<slug>/<NN>-<name>` branches, a `## Decisions` section in the ticket |
+| [review-ticket-codevo](./skills/review-ticket-codevo/SKILL.md) | Rebases the next ticket onto the spec branch, resolves the conflicts, and stages its changes there for you to review and commit. Run it once per ticket. | staged changes on `spec/<slug>` |
+| [finish-spec-codevo](./skills/finish-spec-codevo/SKILL.md) | Merges the spec branch into the branch it was cut from and resolves the conflicts. | a merge on the parent branch |
+
 ## Invoking a skill
 
 | Host | Form |

@@ -11,7 +11,7 @@ Run the stages one after another, never in parallel, and read each one's return 
 
 Without sub-agents, follow [the host contract](../../references/harnesses.md): run each stage in a fresh session where possible, otherwise do the stages yourself in this order and say that no independent reviewer was available.
 
-**Run by `implement-spec`.** `implement-spec` runs this skill once per ticket, with no user to ask. The ticket is picked and you are on its branch: start at step 2. Wherever a step stops to tell the user something, return it instead. Return the step 7 report whole, since it becomes the ticket's pull request, and name no next step.
+**Run by `implement-spec` or `implement-spec-codevo`.** Either one runs this skill once per ticket, with no user to ask. The ticket is picked and you are on its branch: start at step 2. Wherever a step stops to tell the user something, return it instead. Return the step 7 report whole, since the ticket's pull request or its recorded decisions are written from it, and name no next step.
 
 ## 1. Pick the ticket
 
@@ -44,6 +44,8 @@ Keep the report whole: the user sees it in step 7.
 With no **P0** or **P1** finding, skip this step.
 
 Spawn a sub-agent with this brief: "Load the `review` skill and follow its step 4 for the ticket at `<ticket path>`. You are run by `implement`. Fix exactly these findings:", then every P0 and P1 finding, copied in full. P2 and P3 findings stay unfixed: they are the user's to pick.
+
+Run by `implement-spec-codevo`, the user has already picked every finding: send them all, P2 and P3 included, and skip this step only when the review found nothing.
 
 If a P0 comes back unfixed, stop here and tell the user why, with the report.
 

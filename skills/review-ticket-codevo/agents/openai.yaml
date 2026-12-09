@@ -1,0 +1,5 @@
+interface:
+  display_name: "Factory: Review Ticket Codevo"
+  short_description: "Stage the next ticket on the spec branch"
+policy:
+  allow_implicit_invocation: false
